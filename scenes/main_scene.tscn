@@ -79,10 +79,12 @@ position = Vector2(503.99997, -30)
 scale = Vector2(5.512501, 5.512501)
 texture = ExtResource("6_c16ls")
 
-[node name="alex" parent="." unique_id=685100694 instance=ExtResource("8_18nlu")]
+[node name="alex" parent="extrass" unique_id=685100694 instance=ExtResource("8_18nlu")]
 position = Vector2(512, -4)
+table_path = NodePath("../../Table")
+dialogue_box_path = NodePath("../../CanvasLayer/DialogueBox")
 
-[node name="walls" type="TileMap" parent="." unique_id=1491486359]
+[node name="walls" type="TileMap" parent="extrass" unique_id=1491486359]
 z_index = -4
 tile_set = SubResource("TileSet_3cfvr")
 rendering_quadrant_size = 40
@@ -99,6 +101,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_c1pb6")
+next_scene_path = "uid://ca8dwmh2bfghr"
 
 [node name="Panel" type="Panel" parent="CanvasLayer/DialogueBox" unique_id=1313987444]
 layout_mode = 0

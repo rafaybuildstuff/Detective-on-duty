@@ -1,5 +1,8 @@
 extends Control
 
+@export_file("*.tscn") var next_scene_path: String = "res://scenes/museum_scene.tscn"
+@export var fade_duration: float = 1.3
+
 @onready var panel: Panel = $Panel
 @onready var dialogue_label: RichTextLabel = $Panel/DialogueLabel
 @onready var enter_button: Button = $Panel/EnterButton
@@ -15,6 +18,7 @@ var lines: Array[String] = [
 
 var current_index: int = 0
 var is_active: bool = false
+var is_transitioning: bool = false
 
 func _ready() -> void:
 	visible = false
@@ -56,25 +60,42 @@ func _setup_layout() -> void:
 func start_dialogue() -> void:
 	current_index = 0
 	is_active = true
+	is_transitioning = false
 	visible = true
 	_show_line()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_active:
+	if not is_active or is_transitioning:
 		return
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		_on_next_pressed()
 
 func _on_next_pressed() -> void:
-	if not is_active:
+	if not is_active or is_transitioning:
 		return
 	current_index += 1
 	if current_index < lines.size():
 		_show_line()
 	else:
 		is_active = false
-		visible = false
+		_fade_and_switch_scene()
 
 func _show_line() -> void:
 	dialogue_label.text = lines[current_index]
+
+func _fade_and_switch_scene() -> void:
+	is_transitioning = true
+	enter_button.disabled = true
+	
+	var fade_rect := ColorRect.new()
+	fade_rect.color = Color(0, 0, 0, 0)
+	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(fade_rect)
+	
+	var tween := create_tween()
+	tween.tween_property(fade_rect, "color:a", 1.0, fade_duration)
+	tween.tween_callback(func():
+		if next_scene_path != "":
+			get_tree().change_scene_to_file(next_scene_path)
+	)
