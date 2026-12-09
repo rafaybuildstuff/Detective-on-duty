@@ -130,6 +130,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mel2l"]
+radius = 18.0
+height = 64.0
+
 [node name="player" type="CharacterBody2D" unique_id=856332339]
 script = ExtResource("1_3vyb7")
 
@@ -138,3 +142,4 @@ sprite_frames = SubResource("SpriteFrames_6ni5e")
 animation = &"down idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2062346033]
+shape = SubResource("CapsuleShape2D_mel2l")

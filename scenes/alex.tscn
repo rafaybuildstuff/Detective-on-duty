@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://d10kwivlvu50c"]
+
+[ext_resource type="Script" uid="uid://cuw3u0mo58ki4" path="res://scenes/alex.gd" id="1_d5kf8"]
+[ext_resource type="Texture2D" uid="uid://d12tfb0dxdyke" path="res://assets/customer with movement.png" id="1_ui0jx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5kf8"]
+atlas = ExtResource("1_ui0jx")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbnk1"]
+atlas = ExtResource("1_ui0jx")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mc7f"]
+atlas = ExtResource("1_ui0jx")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mel2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5kf8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbnk1")
+}],
+"loop": 1,
+"name": &" walking left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mc7f")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(16.25, 40.25)
+
+[node name="alex" type="CharacterBody2D" unique_id=685100694]
+script = ExtResource("1_d5kf8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1582976465]
+z_index = -1
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_mel2l")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1404980443]
+position = Vector2(-7.5, 20.5)
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_3cfvr")
