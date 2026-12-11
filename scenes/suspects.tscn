@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dpvxvpbf274ma"]
+
+[ext_resource type="Script" uid="uid://kgmqv4w6el1f" path="res://scenes/suspects.gd" id="1_3ydye"]
+[ext_resource type="Texture2D" uid="uid://kcsmjtcocw87" path="res://assets/sus floor.png" id="1_u6pah"]
+[ext_resource type="Texture2D" uid="uid://be510xiatijkc" path="res://assets/suspects room walls.png" id="2_b3qps"]
+[ext_resource type="Texture2D" uid="uid://cvy0qx52pcke" path="res://assets/colour.png" id="3_y8byb"]
+[ext_resource type="Script" uid="uid://bsfdo0h2c5614" path="res://scenes/maya.gd" id="4_b3qps"]
+[ext_resource type="Texture2D" uid="uid://bt0rjppmlmobk" path="res://assets/suspects (1).png" id="4_u6pah"]
+[ext_resource type="Script" uid="uid://0wvph0mothd7" path="res://scenes/liam.gd" id="6_y8byb"]
+[ext_resource type="Script" uid="uid://cqxc6pyqeyn1v" path="res://scenes/victor.gd" id="7_ldwyk"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ydye"]
+texture = ExtResource("1_u6pah")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3cfvr"]
+tile_size = Vector2i(40, 40)
+sources/0 = SubResource("TileSetAtlasSource_3ydye")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rcnnr"]
+texture = ExtResource("2_b3qps")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n2f2k"]
+texture = ExtResource("3_y8byb")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_udj8g"]
+tile_size = Vector2i(40, 40)
+sources/0 = SubResource("TileSetAtlasSource_rcnnr")
+sources/1 = SubResource("TileSetAtlasSource_n2f2k")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mel2l"]
+radius = 50.0
+height = 166.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3cfvr"]
+radius = 44.0
+height = 174.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lxoxb"]
+radius = 52.0
+height = 166.0
+
+[node name="suspect_room" type="Node2D" unique_id=2063226127]
+script = ExtResource("1_3ydye")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=550557006]
+position = Vector2(56, -157)
+zoom = Vector2(1.7, 1.7)
+
+[node name="tile maps" type="Node" parent="." unique_id=1969856645]
+
+[node name="floor" type="TileMap" parent="tile maps" unique_id=975669838]
+z_index = -5
+tile_set = SubResource("TileSet_3cfvr")
+rendering_quadrant_size = 40
+format = 2
+layer_0/tile_data = PackedInt32Array(-65543, 0, 0, -7, 0, 0, 65529, 0, 0, -65542, 0, 0, -6, 0, 0, 65530, 0, 0, -65541, 0, 0, -5, 0, 0, 65531, 0, 0, -65540, 0, 0, -4, 0, 0, 65532, 0, 0, -65539, 0, 0, -3, 0, 0, 65533, 0, 0, -65538, 0, 0, -2, 0, 0, 65534, 0, 0, -65537, 0, 0, -1, 0, 0, 65535, 0, 0, -131072, 0, 0, -65536, 0, 0, 0, 0, 0, -131071, 0, 0, -65535, 0, 0, 1, 0, 0, -131070, 0, 0, -65534, 0, 0, 2, 0, 0, -131069, 0, 0, -65533, 0, 0, 3, 0, 0, -131068, 0, 0, -65532, 0, 0, 4, 0, 0, -131067, 0, 0, -65531, 0, 0, 5, 0, 0, -131066, 0, 0, -65530, 0, 0, 6, 0, 0, -131065, 0, 0, -65529, 0, 0, 7, 0, 0, -131064, 0, 0, -65528, 0, 0, 8, 0, 0, -131063, 0, 0, -65527, 0, 0, 9, 0, 0)
+
+[node name="walls" type="TileMap" parent="tile maps" unique_id=1690240540]
+z_index = -4
+tile_set = SubResource("TileSet_udj8g")
+rendering_quadrant_size = 40
+format = 2
+layer_0/tile_data = PackedInt32Array(-458758, 65536, 0, -524280, 65536, 1, -393222, 0, 2, -327686, 0, 2, -262150, 0, 2, -458757, 0, 2, -393221, 0, 2, -327685, 0, 2, -262149, 0, 2, -196613, 0, 2, -458756, 0, 2, -393220, 0, 2, -327684, 0, 2, -262148, 0, 2, -196612, 0, 2, -458755, 0, 2, -393219, 0, 2, -327683, 0, 2, -262147, 0, 2, -196611, 0, 2, -458754, 0, 2, -393218, 0, 2, -327682, 0, 2, -262146, 0, 2, -196610, 0, 2, -458753, 0, 2, -393217, 0, 2, -327681, 0, 2, -262145, 0, 2, -196609, 0, 2, -524288, 0, 2, -458752, 0, 2, -393216, 0, 2, -327680, 0, 2, -262144, 0, 2, -524287, 0, 2, -458751, 0, 2, -393215, 0, 2, -327679, 0, 2, -262143, 0, 2, -524286, 0, 2, -458750, 0, 2, -393214, 0, 2, -327678, 0, 2, -262142, 0, 2, -524285, 0, 2, -458749, 0, 2, -393213, 0, 2, -327677, 0, 2, -262141, 0, 2, -524284, 0, 2, -458748, 0, 2, -393212, 0, 2, -327676, 0, 2, -262140, 0, 2, -524283, 0, 2, -458747, 0, 2, -393211, 0, 2, -327675, 0, 2, -262139, 0, 2, -524282, 0, 2, -458746, 0, 2, -393210, 0, 2, -327674, 0, 2, -262138, 0, 2, -524281, 0, 2, -458745, 0, 2, -393209, 0, 2, -327673, 0, 2, -262137, 0, 2, -458744, 0, 2, -393208, 0, 2, -327672, 0, 2, -458762, 1, 0, -393226, 1, 0, -327690, 1, 0, -262154, 1, 0, -196618, 1, 0, -458761, 1, 0, -393225, 1, 0, -327689, 1, 0, -262153, 1, 0, -196617, 1, 0, -458760, 1, 0, -393224, 1, 0, -327688, 1, 0, -262152, 1, 0, -196616, 1, 0, -458759, 1, 0, -393223, 1, 0, -327687, 1, 0, -262151, 1, 0, -196615, 1, 0, -589833, 1, 0, -524297, 1, 0, -589832, 1, 0, -524296, 1, 0, -589831, 1, 0, -524295, 1, 0, -589830, 1, 0, -524294, 1, 0, -589829, 1, 0, -524293, 1, 0, -589828, 1, 0, -524292, 1, 0, -589827, 1, 0, -524291, 1, 0, -589826, 1, 0, -524290, 1, 0, -589825, 1, 0, -524289, 1, 0, -655360, 1, 0, -589824, 1, 0, -655359, 1, 0, -589823, 1, 0, -655358, 1, 0, -589822, 1, 0, -655357, 1, 0, -589821, 1, 0, -655356, 1, 0, -589820, 1, 0, -655355, 1, 0, -589819, 1, 0, -655354, 1, 0, -589818, 1, 0, -655353, 1, 0, -589817, 1, 0, -655352, 1, 0, -589816, 1, 0, -655351, 1, 0, -589815, 1, 0, -655350, 1, 0, -589814, 1, 0, -524279, 1, 0, -458743, 1, 0, -393207, 1, 0, -327671, 1, 0, -262135, 1, 0, -524278, 1, 0, -458742, 1, 0, -393206, 1, 0, -327670, 1, 0, -262134, 1, 0, -524277, 1, 0, -458741, 1, 0, -393205, 1, 0, -327669, 1, 0, -262133, 1, 0, -131078, 0, 0, -196600, 0, 1, -196614, 0, 2, -262136, 0, 2, -131077, 0, 2, -131076, 0, 2, -131075, 0, 2, -131074, 0, 2, -131073, 0, 2, -196608, 0, 2, -196607, 0, 2, -196606, 0, 2, -196605, 0, 2, -196604, 0, 2, -196603, 0, 2, -196602, 0, 2, -196601, 0, 2, -131082, 1, 0, -131081, 1, 0, -131080, 1, 0, -131079, 1, 0, -196599, 1, 0, -196598, 1, 0, -196597, 1, 0, -196596, 1, 0)
+
+[node name="Maya" type="Area2D" parent="." unique_id=1122194184]
+script = ExtResource("4_b3qps")
+
+[node name="Sprite2D" type="Sprite2D" parent="Maya" unique_id=603096836]
+position = Vector2(-172, -163)
+scale = Vector2(4.9166665, 4.9166665)
+texture = ExtResource("4_u6pah")
+region_enabled = true
+region_rect = Rect2(0, 0, 36.852074, 41.228447)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Maya" unique_id=2005596834]
+position = Vector2(-166, -148)
+shape = SubResource("CapsuleShape2D_mel2l")
+
+[node name="Liam" type="Area2D" parent="." unique_id=1877045081]
+script = ExtResource("6_y8byb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Liam" unique_id=386237831]
+position = Vector2(49, -152)
+scale = Vector2(4.4852943, 4.485294)
+texture = ExtResource("4_u6pah")
+region_enabled = true
+region_rect = Rect2(45.64774, 0, 34.35226, 41.88273)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Liam" unique_id=1106208316]
+position = Vector2(39, -152)
+shape = SubResource("CapsuleShape2D_3cfvr")
+
+[node name="Victor" type="Area2D" parent="." unique_id=943437491]
+script = ExtResource("7_ldwyk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Victor" unique_id=1523545708]
+position = Vector2(256.6842, -149)
+scale = Vector2(4.2631583, 4.263158)
+texture = ExtResource("4_u6pah")
+region_enabled = true
+region_rect = Rect2(0, 41.30366, 40.144115, 38.69634)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Victor" unique_id=823615420]
+position = Vector2(253, -148)
+shape = SubResource("CapsuleShape2D_lxoxb")

@@ -6,6 +6,7 @@ extends Control
 @onready var panel: Panel = $Panel
 @onready var dialogue_label: RichTextLabel = $Panel/DialogueLabel
 @onready var enter_button: Button = $Panel/EnterButton
+@onready var alex_voice: AudioStreamPlayer2D = $AlexVoice
 
 var lines: Array[String] = [
 	"ALEX: I'm Alex, and I've got a case for you.",
@@ -28,7 +29,6 @@ func _ready() -> void:
 func _setup_layout() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	
-	# Sleeker, shorter dialogue box centered at the bottom
 	panel.anchor_left = 0.14
 	panel.anchor_right = 0.86
 	panel.anchor_top = 0.80
@@ -38,7 +38,6 @@ func _setup_layout() -> void:
 	panel.offset_top = 0
 	panel.offset_bottom = 0
 	
-	# Larger, fuller text inside the compact box
 	dialogue_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dialogue_label.offset_left = 18
 	dialogue_label.offset_top = 12
@@ -48,7 +47,6 @@ func _setup_layout() -> void:
 	dialogue_label.scroll_active = false
 	dialogue_label.add_theme_font_size_override("normal_font_size", 24)
 	
-	# Small Enter button tucked into the bottom-right corner
 	enter_button.text = "Enter"
 	enter_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	enter_button.offset_left = -74
@@ -74,6 +72,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_next_pressed() -> void:
 	if not is_active or is_transitioning:
 		return
+	
+	_stop_alex_voice()
+	
 	current_index += 1
 	if current_index < lines.size():
 		_show_line()
@@ -82,7 +83,16 @@ func _on_next_pressed() -> void:
 		_fade_and_switch_scene()
 
 func _show_line() -> void:
-	dialogue_label.text = lines[current_index]
+	var line: String = lines[current_index]
+	dialogue_label.text = line
+	
+	_stop_alex_voice()
+	if line.begins_with("ALEX:") and alex_voice.stream != null:
+		alex_voice.play()
+
+func _stop_alex_voice() -> void:
+	if alex_voice.playing:
+		alex_voice.stop()
 
 func _fade_and_switch_scene() -> void:
 	is_transitioning = true

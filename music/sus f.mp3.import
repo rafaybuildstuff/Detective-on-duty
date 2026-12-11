@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://oahwq7cbg6ta"
+path="res://.godot/imported/sus f.mp3-84d333da9783e1233a0c88366b6d8f9b.mp3str"
+
+[deps]
+
+source_file="res://music/sus f.mp3"
+dest_files=["res://.godot/imported/sus f.mp3-84d333da9783e1233a0c88366b6d8f9b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

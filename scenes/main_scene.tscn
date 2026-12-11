@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bowpq71kfwcla" path="res://assets/office decore.png" id="6_rt2n2"]
 [ext_resource type="PackedScene" uid="uid://d10kwivlvu50c" path="res://scenes/alex.tscn" id="8_18nlu"]
 [ext_resource type="Script" uid="uid://cyol0o6rqt30s" path="res://scenes/dialogue_box.gd" id="9_c1pb6"]
+[ext_resource type="AudioStream" uid="uid://csy0qaty0r0ho" path="res://music/clint voice.mp3" id="10_6wevv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pw63i"]
 texture = ExtResource("1_w2twt")
@@ -123,3 +124,7 @@ offset_right = 259.0
 offset_bottom = 44.0
 theme_override_font_sizes/font_size = 7
 text = "[ Enter ]"
+
+[node name="AlexVoice" type="AudioStreamPlayer2D" parent="CanvasLayer/DialogueBox" unique_id=1065175865]
+stream = ExtResource("10_6wevv")
+volume_db = 2.0
