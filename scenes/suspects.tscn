@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bt0rjppmlmobk" path="res://assets/suspects (1).png" id="4_u6pah"]
 [ext_resource type="Script" uid="uid://0wvph0mothd7" path="res://scenes/liam.gd" id="6_y8byb"]
 [ext_resource type="Script" uid="uid://cqxc6pyqeyn1v" path="res://scenes/victor.gd" id="7_ldwyk"]
+[ext_resource type="AudioStream" uid="uid://8kvhlm3bi3rt" path="res://music/suspects room.mp3" id="9_n2f2k"]
+[ext_resource type="AudioStream" uid="uid://bcpemtv4f0j5m" path="res://music/click.mp3" id="10_1nl0j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ydye"]
 texture = ExtResource("1_u6pah")
@@ -113,3 +115,13 @@ region_rect = Rect2(0, 41.30366, 40.144115, 38.69634)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Victor" unique_id=823615420]
 position = Vector2(253, -148)
 shape = SubResource("CapsuleShape2D_lxoxb")
+
+[node name="BgMusic" type="AudioStreamPlayer2D" parent="." unique_id=1638230926]
+stream = ExtResource("9_n2f2k")
+volume_db = -10.0
+playback_type = 1
+
+[node name="DialogueClick" type="AudioStreamPlayer2D" parent="." unique_id=1592475665]
+stream = ExtResource("10_1nl0j")
+volume_db = -5.0
+playback_type = 1

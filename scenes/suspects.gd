@@ -34,6 +34,9 @@ var alex_prompt_shown: bool = false
 var trigger_alex_after_current: bool = false
 var chosen_suspect: String = ""
 
+@onready var bg_music: AudioStreamPlayer2D = $BgMusic
+@onready var dialogue_click: AudioStreamPlayer2D = $DialogueClick
+
 var ui_layer: CanvasLayer
 var root_control: Control
 var dim_overlay: ColorRect
@@ -43,6 +46,8 @@ var enter_button: Button
 
 func _ready() -> void:
 	_build_ui()
+	if bg_music and bg_music.stream != null:
+		bg_music.play()
 
 func _build_ui() -> void:
 	ui_layer = CanvasLayer.new()
@@ -117,18 +122,27 @@ func on_suspect_clicked(suspect_id: String) -> void:
 	elif current_phase == Phase.ACCUSING:
 		chosen_suspect = suspect_id
 		current_phase = Phase.DONE
+		_play_dialogue_click()
 		print("Player accused: ", chosen_suspect)
 
 func _all_suspects_checked() -> bool:
 	return checked_suspects["Maya"] and checked_suspects["Liam"] and checked_suspects["Victor"]
 
 func _start_dialogue(lines_to_show: Array[String], dim_bg: bool) -> void:
+	if lines_to_show.is_empty():
+		return
 	active_lines = lines_to_show
 	current_index = 0
 	is_dialogue_active = true
 	dim_overlay.visible = dim_bg
 	dialogue_panel.visible = true
 	dialogue_label.text = active_lines[current_index]
+	_play_dialogue_click()
+
+func _play_dialogue_click() -> void:
+	if dialogue_click and dialogue_click.stream != null:
+		dialogue_click.stop()
+		dialogue_click.play()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_dialogue_active:
@@ -144,6 +158,7 @@ func _on_next_pressed() -> void:
 	current_index += 1
 	if current_index < active_lines.size():
 		dialogue_label.text = active_lines[current_index]
+		_play_dialogue_click()
 	else:
 		is_dialogue_active = false
 		dim_overlay.visible = false
