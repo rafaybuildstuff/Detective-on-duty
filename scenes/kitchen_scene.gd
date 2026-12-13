@@ -3,13 +3,9 @@ extends Node2D
 @export var hints_container_path: NodePath = NodePath("hints")
 @export_file("*.tscn") var next_scene_path: String = ""
 @export var screen_fade_duration: float = 0.7
-@export var auto_advance_delay: float = 1.0
+@export var auto_advance_delay: float = 0.5
 
-var hint_dialogues: Dictionary = {
-	"hint one": [],
-	"hint two": [],
-	"hint three": []
-}
+var final_hint_line: String = "ME: ok intrsting now bring all the suspects"
 
 var found_hints: Dictionary = {
 	"hint one": false,
@@ -18,9 +14,6 @@ var found_hints: Dictionary = {
 }
 
 var hint_nodes: Dictionary = {}
-var active_hint_name: String = ""
-var active_lines: Array[String] = []
-var current_index: int = 0
 var is_dialogue_active: bool = false
 var is_transitioning: bool = false
 
@@ -144,35 +137,22 @@ func _on_hint_input_event(_viewport: Node, event: InputEvent, _shape_idx: int, h
 	if found_hints.get(hint_name, false):
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		_collect_or_open_hint(hint_name)
+		_collect_hint(hint_name)
 
-func _collect_or_open_hint(hint_name: String) -> void:
-	var lines: Array[String] = []
-	if hint_dialogues.has(hint_name):
-		lines.assign(hint_dialogues[hint_name])
-
-	if lines.is_empty():
-		_play_click()
-		_complete_hint(hint_name)
-		return
-
-	active_hint_name = hint_name
-	active_lines = lines
-	current_index = 0
-	is_dialogue_active = true
-	dim_overlay.visible = true
-	dialogue_panel.visible = true
-	dialogue_label.text = active_lines[current_index]
-	_play_click()
-
-func _complete_hint(hint_name: String) -> void:
-	if hint_name == "" or found_hints.get(hint_name, false):
-		return
+func _collect_hint(hint_name: String) -> void:
 	found_hints[hint_name] = true
 	_hide_hint_node(hint_name)
 	_update_hud()
+	_play_click()
+
 	if _get_found_count() >= 3:
-		_on_all_hints_found()
+		_show_final_dialogue()
+
+func _show_final_dialogue() -> void:
+	is_dialogue_active = true
+	dim_overlay.visible = true
+	dialogue_panel.visible = true
+	dialogue_label.text = final_hint_line
 
 func _hide_hint_node(hint_name: String) -> void:
 	if not hint_nodes.has(hint_name):
@@ -213,17 +193,11 @@ func _on_next_pressed() -> void:
 	if not is_dialogue_active or is_transitioning:
 		return
 
-	current_index += 1
-	if current_index < active_lines.size():
-		dialogue_label.text = active_lines[current_index]
-		_play_click()
-	else:
-		is_dialogue_active = false
-		dialogue_panel.visible = false
-		dim_overlay.visible = false
-		var finished_hint := active_hint_name
-		active_hint_name = ""
-		_complete_hint(finished_hint)
+	is_dialogue_active = false
+	dialogue_panel.visible = false
+	dim_overlay.visible = false
+	_play_click()
+	_on_all_hints_found()
 
 func _on_all_hints_found() -> void:
 	if next_scene_path != "" and ResourceLoader.exists(next_scene_path):
