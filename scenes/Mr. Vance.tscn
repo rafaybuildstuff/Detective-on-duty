@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://dnilncns1igbt"]
 
 [ext_resource type="Script" uid="uid://cuw3u0mo58ki4" path="res://scenes/alex.gd" id="1_wqsah"]
-[ext_resource type="Texture2D" uid="uid://d12tfb0dxdyke" path="res://assets/customer with movement.png" id="2_mqy7a"]
+[ext_resource type="Texture2D" uid="uid://d2v8s76w2vc8f" path="res://assets/lawyer.png" id="2_wqsah"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d5kf8"]
-atlas = ExtResource("2_mqy7a")
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqy7a"]
+atlas = ExtResource("2_wqsah")
 region = Rect2(40, 0, 40, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vbnk1"]
-atlas = ExtResource("2_mqy7a")
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0mkt"]
+atlas = ExtResource("2_wqsah")
 region = Rect2(0, 40, 40, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8mc7f"]
-atlas = ExtResource("2_mqy7a")
+[sub_resource type="AtlasTexture" id="AtlasTexture_aw4h1"]
+atlas = ExtResource("2_wqsah")
 region = Rect2(0, 0, 40, 40)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mel2l"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d5kf8")
+"texture": SubResource("AtlasTexture_mqy7a")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vbnk1")
+"texture": SubResource("AtlasTexture_n0mkt")
 }],
 "loop": 1,
 "name": &" walking left",
@@ -30,7 +30,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8mc7f")
+"texture": SubResource("AtlasTexture_aw4h1")
 }],
 "loop": 1,
 "name": &"idle",

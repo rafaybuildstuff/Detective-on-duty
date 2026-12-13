@@ -1,0 +1,420 @@
+[gd_scene format=3 uid="uid://38tblefl0mwj"]
+
+[ext_resource type="Script" uid="uid://bmyij0obv5g7i" path="res://scenes/kitchen_scene.gd" id="1_32rdt"]
+[ext_resource type="Texture2D" uid="uid://dmmjtrhucpv2g" path="res://assets/floor new.png" id="1_blm4s"]
+[ext_resource type="Texture2D" uid="uid://cstnmdaaw5gan" path="res://assets/walls new.png" id="2_g8qy7"]
+[ext_resource type="Texture2D" uid="uid://bql4jv2ybgquu" path="res://assets/sus 2.png" id="3_62xs7"]
+[ext_resource type="PackedScene" uid="uid://do5qjtbmfsxjm" path="res://scenes/player.tscn" id="3_g8qy7"]
+[ext_resource type="Texture2D" uid="uid://7e7vayppfcw8" path="res://assets/kitchen .png" id="5_6dqei"]
+[ext_resource type="Texture2D" uid="uid://dwho4pp0tef58" path="res://assets/office decore (2).png" id="7_6dqei"]
+[ext_resource type="Texture2D" uid="uid://dqet61ogwe1w1" path="res://assets/fridge.png" id="7_htki4"]
+[ext_resource type="Texture2D" uid="uid://cmyp53hhpudkd" path="res://assets/decore.png" id="8_2c5f6"]
+[ext_resource type="Texture2D" uid="uid://dx0pyj0xqsvnu" path="res://assets/table and chair.png" id="9_htki4"]
+[ext_resource type="Texture2D" uid="uid://cv8488nhcjbo5" path="res://assets/murder area.png" id="10_2c5f6"]
+[ext_resource type="Texture2D" uid="uid://bc3inh8dev2x8" path="res://assets/hints.png" id="11_2c5f6"]
+[ext_resource type="AudioStream" uid="uid://wlwycvxbfaf" path="res://music/museum bg.mp3" id="13_lbvaw"]
+[ext_resource type="AudioStream" uid="uid://dynqpy52nysfc" path="res://music/hintssss].mp3" id="14_0nh24"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_62xs7"]
+texture = ExtResource("1_blm4s")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_euvve"]
+texture = ExtResource("3_62xs7")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mel2l"]
+tile_size = Vector2i(40, 40)
+sources/0 = SubResource("TileSetAtlasSource_62xs7")
+sources/1 = SubResource("TileSetAtlasSource_euvve")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iwpac"]
+texture = ExtResource("2_g8qy7")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3cfvr"]
+tile_size = Vector2i(40, 40)
+sources/0 = SubResource("TileSetAtlasSource_iwpac")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(425, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(53, 218.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxoxb"]
+size = Vector2(161, 54.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udj8g"]
+size = Vector2(54, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijeb4"]
+size = Vector2(11, 718)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2f55"]
+size = Vector2(709, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhude"]
+size = Vector2(232, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73gsv"]
+size = Vector2(35, 21.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07ajx"]
+size = Vector2(15.5, 9.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgto8"]
+size = Vector2(16, 30)
+
+[node name="kitchen scene" type="Node2D" unique_id=602446766]
+script = ExtResource("1_32rdt")
+hints_container_path = null
+next_scene_path = null
+screen_fade_duration = null
+auto_advance_delay = null
+
+[node name="player" parent="." unique_id=856332339 instance=ExtResource("3_g8qy7")]
+position = Vector2(3, -32)
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=26382310]
+position = Vector2(1, 1)
+zoom = Vector2(2, 2)
+limit_left = -443
+limit_top = -640
+limit_right = 233
+limit_bottom = 68
+
+[node name="tilemaps" type="Node" parent="." unique_id=1934729726]
+
+[node name="floor" type="TileMap" parent="tilemaps" unique_id=492609789]
+z_index = -6
+tile_set = SubResource("TileSet_mel2l")
+rendering_quadrant_size = 40
+format = 2
+layer_0/tile_data = PackedInt32Array(65534, 0, 0, 65535, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, -720906, 1, 1, -655370, 0, 0, -589834, 0, 0, -524298, 0, 0, -458762, 0, 0, -393226, 0, 0, -327690, 0, 0, -262154, 0, 0, -196618, 0, 0, -131082, 0, 0, -65546, 0, 0, -10, 0, 0, 65526, 0, 0, -720905, 1, 1, -655369, 0, 0, -589833, 0, 0, -524297, 0, 0, -458761, 0, 0, -393225, 0, 0, -327689, 0, 0, -262153, 0, 0, -196617, 0, 0, -131081, 0, 0, -65545, 0, 0, -9, 0, 0, 65527, 0, 0, -720904, 1, 1, -655368, 0, 0, -589832, 0, 0, -524296, 0, 0, -458760, 0, 0, -393224, 0, 0, -327688, 0, 0, -262152, 0, 0, -196616, 0, 0, -131080, 0, 0, -65544, 0, 0, -8, 0, 0, 65528, 0, 0, -720903, 1, 1, -655367, 0, 0, -589831, 0, 0, -524295, 0, 0, -458759, 0, 0, -393223, 0, 0, -327687, 0, 0, -262151, 0, 0, -196615, 0, 0, -131079, 0, 0, -65543, 0, 0, -7, 0, 0, 65529, 0, 0, -720902, 1, 1, -655366, 0, 0, -589830, 0, 0, -524294, 0, 0, -458758, 0, 0, -393222, 0, 0, -327686, 0, 0, -262150, 0, 0, -196614, 0, 0, -131078, 0, 0, -65542, 0, 0, -6, 0, 0, 65530, 0, 0, -720901, 1, 1, -655365, 0, 0, -589829, 0, 0, -524293, 0, 0, -458757, 0, 0, -393221, 0, 0, -327685, 0, 0, -262149, 0, 0, -196613, 0, 0, -131077, 0, 0, -65541, 0, 0, -5, 0, 0, 65531, 0, 0, -720900, 1, 1, -655364, 0, 0, -589828, 0, 0, -524292, 0, 0, -458756, 0, 0, -393220, 0, 0, -327684, 0, 0, -262148, 0, 0, -196612, 0, 0, -131076, 0, 0, -65540, 0, 0, -4, 0, 0, 65532, 0, 0, -720899, 1, 1, -655363, 0, 0, -589827, 0, 0, -524291, 0, 0, -458755, 0, 0, -393219, 0, 0, -327683, 0, 0, -262147, 0, 0, -196611, 0, 0, -131075, 0, 0, -65539, 0, 0, -3, 0, 0, 65533, 0, 0, -720898, 1, 1, -655362, 0, 0, -589826, 0, 0, -524290, 0, 0, -458754, 0, 0, -393218, 0, 0, -327682, 0, 0, -262146, 0, 0, -196610, 0, 0, -131074, 0, 0, -65538, 0, 0, -2, 0, 0, -720897, 1, 1, -655361, 0, 0, -589825, 0, 0, -524289, 0, 0, -458753, 0, 0, -393217, 0, 0, -327681, 0, 0, -262145, 0, 0, -196609, 0, 0, -131073, 0, 0, -65537, 0, 0, -1, 0, 0, -786432, 1, 1, -720896, 0, 0, -655360, 0, 0, -589824, 0, 0, -524288, 0, 0, -458752, 0, 0, -393216, 0, 0, -327680, 0, 0, -262144, 0, 0, -196608, 0, 0, -131072, 0, 0, -65536, 0, 0, -786431, 1, 1, -720895, 0, 0, -655359, 0, 0, -589823, 0, 0, -524287, 0, 0, -458751, 0, 0, -393215, 0, 0, -327679, 0, 0, -262143, 0, 0, -196607, 0, 0, -131071, 0, 0, -65535, 0, 0, -786430, 1, 1, -720894, 0, 0, -655358, 0, 0, -589822, 0, 0, -524286, 0, 0, -458750, 0, 0, -393214, 0, 0, -327678, 0, 0, -262142, 0, 0, -196606, 0, 0, -131070, 0, 0, -65534, 0, 0, -786429, 1, 1, -720893, 0, 0, -655357, 0, 0, -589821, 0, 0, -524285, 0, 0, -458749, 0, 0, -393213, 0, 0, -327677, 0, 0, -262141, 0, 0, -196605, 0, 0, -131069, 0, 0, -65533, 0, 0, 3, 0, 0, -786428, 1, 1, -720892, 0, 0, -655356, 0, 0, -589820, 0, 0, -524284, 0, 0, -458748, 0, 0, -393212, 0, 0, -327676, 0, 0, -262140, 0, 0, -196604, 0, 0, -131068, 0, 0, -65532, 0, 0, 4, 0, 0, -786427, 1, 1, -720891, 0, 0, -655355, 0, 0, -589819, 0, 0, -524283, 0, 0, -458747, 0, 0, -393211, 0, 0, -327675, 0, 0, -262139, 0, 0, -196603, 0, 0, -131067, 0, 0, -65531, 0, 0, 5, 0, 0, -786426, 1, 1, -720890, 0, 0, -655354, 0, 0, -589818, 0, 0, -524282, 0, 0, -458746, 0, 0, -393210, 0, 0, -327674, 0, 0, -262138, 0, 0, -196602, 0, 0, -131066, 0, 0, -65530, 0, 0, 6, 0, 0, -720907, 1, 0, -655371, 0, 0, -589835, 0, 0, -524299, 0, 0, -458763, 0, 0, -393227, 0, 0, -327691, 0, 0, -262155, 0, 0, -196619, 0, 0, -131083, 0, 0, -65547, 0, 0, -11, 0, 0, 65525, 0, 0, 131061, 0, 0, 131062, 0, 0, 131063, 0, 0, 131064, 0, 0, 131065, 0, 0, 131066, 0, 0, 131067, 0, 0, 131068, 0, 0, 131069, 0, 0, 131070, 0, 0, 131071, 0, 0, 65536, 0, 0, 65537, 0, 0, 65538, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 65542, 0, 0, -786443, 1, 0)
+
+[node name="walls" type="TileMap" parent="tilemaps" unique_id=1099380747]
+z_index = -6
+tile_set = SubResource("TileSet_3cfvr")
+rendering_quadrant_size = 40
+format = 2
+layer_0/tile_data = PackedInt32Array(-917514, 0, 1, -851978, 0, 1, -786442, 0, 1, -917513, 0, 1, -851977, 0, 1, -786441, 0, 1, -917512, 0, 1, -851976, 0, 1, -786440, 0, 1, -917511, 0, 1, -851975, 0, 1, -786439, 0, 1, -917510, 0, 1, -851974, 0, 1, -786438, 0, 1, -917509, 0, 1, -851973, 0, 1, -786437, 0, 1, -917508, 0, 1, -851972, 0, 1, -786436, 0, 1, -917507, 0, 1, -851971, 0, 1, -786435, 0, 1, -917506, 0, 1, -851970, 0, 1, -786434, 0, 1, -917505, 0, 1, -851969, 0, 1, -786433, 0, 1, -983040, 0, 1, -917504, 0, 1, -851968, 0, 1, -983039, 0, 1, -917503, 0, 1, -851967, 0, 1, -983038, 0, 1, -917502, 0, 1, -851966, 0, 1, -983037, 0, 1, -917501, 0, 1, -851965, 0, 1, -983036, 0, 1, -917500, 0, 1, -851964, 0, 1, -983035, 0, 1, -917499, 0, 1, -851963, 0, 1, -983034, 0, 1, -917498, 0, 1, -851962, 0, 1, -983050, 0, 0, -983049, 0, 0, -983048, 0, 0, -983047, 0, 0, -983046, 0, 0, -983045, 0, 0, -983044, 0, 0, -983043, 0, 0, -983042, 0, 0, -983041, 0, 0, -1048576, 0, 0, -1048575, 0, 0, -1048574, 0, 0, -1048573, 0, 0, -1048572, 0, 0, -1048571, 0, 0, -1048570, 0, 0, -983051, 0, 0, -917515, 0, 1, -851979, 0, 1, -786443, 0, 1)
+
+[node name="extras" type="Node" parent="." unique_id=905370358]
+
+[node name="Kitchen" type="Sprite2D" parent="extras" unique_id=500777048]
+z_index = -2
+position = Vector2(-340, -450.99997)
+scale = Vector2(2.4444444, 2.4444444)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(0, 44.75242, 39.874496, 36.417465)
+
+[node name="Kitchen8" type="Sprite2D" parent="extras" unique_id=1158709789]
+z_index = -2
+position = Vector2(-14.357471, -437.94446)
+scale = Vector2(2.526571, 2.526571)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(0, 56.125923, 40.60067, 23.87014)
+
+[node name="Kitchen3" type="Sprite2D" parent="extras" unique_id=1323054767]
+z_index = -3
+position = Vector2(-417.5, -322.97397)
+scale = Vector2(3.9333327, 3.385951)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(63.995537, 1.0584669, 15.020988, 39.6023)
+
+[node name="Kitchen5" type="Sprite2D" parent="extras" unique_id=1548088613]
+z_index = -1
+position = Vector2(-417.27655, -268.51303)
+scale = Vector2(3.9631255, 3.4109247)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(63.995537, 1.0584669, 15.020988, 39.6023)
+
+[node name="Kitchen6" type="Sprite2D" parent="extras" unique_id=1393405681]
+z_index = 1
+position = Vector2(-308.89377, -242.50868)
+scale = Vector2(3.9780211, 3.4237447)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(-0.20229912, 55.26982, 40.84916, 26.755074)
+
+[node name="Kitchen4" type="Sprite2D" parent="extras" unique_id=2049964802]
+z_index = -5
+position = Vector2(-418, -401.65283)
+scale = Vector2(3.9285705, 3.2673593)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(63.995537, 0.32970905, 14.960136, 40.33106)
+
+[node name="Kitchen2" type="Sprite2D" parent="extras" unique_id=623180200]
+z_index = -2
+position = Vector2(-249, -446)
+scale = Vector2(2.165165, 2.1651647)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(40.234154, 43.965347, 39.64573, 37.975624)
+
+[node name="Kitchen7" type="Sprite2D" parent="extras" unique_id=2030242304]
+z_index = -2
+position = Vector2(-102, -448)
+scale = Vector2(2.1968682, 2.196868)
+texture = ExtResource("5_6dqei")
+region_enabled = true
+region_rect = Rect2(0.02328682, 84.254715, 45.258987, 35.771812)
+
+[node name="Fridge" type="Sprite2D" parent="extras" unique_id=425315955]
+z_index = -2
+position = Vector2(-177, -456)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("7_htki4")
+
+[node name="OfficeDecore(2)" type="Sprite2D" parent="extras" unique_id=945263048]
+position = Vector2(105, -566)
+texture = ExtResource("7_6dqei")
+
+[node name="Decore" type="Sprite2D" parent="extras" unique_id=165253558]
+position = Vector2(-193, -239.99998)
+scale = Vector2(2, 2.04)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(42.408386, 0, 36.947495, 50.394917)
+
+[node name="Decore2" type="Sprite2D" parent="extras" unique_id=672765313]
+z_index = -2
+position = Vector2(-345, -465.00003)
+scale = Vector2(1.2530044, 1.2780646)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(-0.24568176, 88.08061, 45.609135, 31.061615)
+
+[node name="Decore5" type="Sprite2D" parent="extras" unique_id=1845562625]
+z_index = -1
+position = Vector2(-411, -276.00003)
+scale = Vector2(1.2530044, 1.2780646)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(0.04398346, 16.53331, 45.609135, 31.061615)
+
+[node name="Decore6" type="Sprite2D" parent="extras" unique_id=20747582]
+z_index = -1
+position = Vector2(-411, -287.00003)
+scale = Vector2(1.2530044, 1.2780646)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(0.04398346, 16.53331, 45.609135, 31.061615)
+
+[node name="Decore7" type="Sprite2D" parent="extras" unique_id=1093827580]
+z_index = -1
+position = Vector2(-411, -298)
+scale = Vector2(1.2530044, 1.2780646)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(0.04398346, 16.53331, 45.609135, 31.061615)
+
+[node name="Decore8" type="Sprite2D" parent="extras" unique_id=1352426160]
+z_index = -1
+position = Vector2(-411, -307.00003)
+scale = Vector2(1.2530044, 1.2780646)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(0.04398346, 16.53331, 45.609135, 31.061615)
+
+[node name="Decore3" type="Sprite2D" parent="extras" unique_id=1612649107]
+z_index = -2
+position = Vector2(-131, -474)
+scale = Vector2(1.2530044, 1.2780646)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(1.7819748, 52.741463, 45.609135, 31.061615)
+
+[node name="Decore4" type="Sprite2D" parent="extras" unique_id=199271214]
+z_index = -2
+position = Vector2(-131, -476.00003)
+scale = Vector2(1.2530044, 1.2780646)
+texture = ExtResource("8_2c5f6")
+region_enabled = true
+region_rect = Rect2(29.300163, 51.293137, 45.609135, 31.061615)
+
+[node name="TableAndChair" type="Sprite2D" parent="extras" unique_id=1281239044]
+z_index = -1
+position = Vector2(132, -296)
+scale = Vector2(2.4189188, 2.418919)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(0, 0, 37.06772, 41.398888)
+
+[node name="TableAndChair2" type="Sprite2D" parent="extras" unique_id=446725001]
+z_index = -1
+position = Vector2(132, -51.00003)
+scale = Vector2(2.4189188, 2.418919)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(0, 0, 37.06772, 41.398888)
+
+[node name="TableAndChair3" type="Sprite2D" parent="extras" unique_id=689683981]
+z_index = -1
+position = Vector2(-296, -51.00003)
+scale = Vector2(2.4189188, 2.418919)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(0, 0, 37.06772, 41.398888)
+
+[node name="TableAndChair4" type="Sprite2D" parent="extras" unique_id=1846935041]
+z_index = -2
+position = Vector2(135, -350.00003)
+scale = Vector2(1.8589743, 1.8589745)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(80.60368, 42.78324, 39.396317, 40.642242)
+
+[node name="TableAndChair5" type="Sprite2D" parent="extras" unique_id=1741098352]
+z_index = -2
+position = Vector2(135, -104.00003)
+scale = Vector2(1.8589743, 1.8589745)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(80.60368, 42.78324, 39.396317, 40.642242)
+
+[node name="TableAndChair6" type="Sprite2D" parent="extras" unique_id=6788502]
+z_index = -2
+position = Vector2(-293, -104.00003)
+scale = Vector2(1.8589743, 1.8589745)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(80.60368, 42.78324, 39.396317, 40.642242)
+
+[node name="TableAndChair7" type="Sprite2D" parent="extras" unique_id=233356655]
+position = Vector2(132, -266.00003)
+scale = Vector2(1.6554058, 1.6554056)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(0, 82.86101, 38.83249, 37.138992)
+
+[node name="TableAndChair8" type="Sprite2D" parent="extras" unique_id=877093245]
+position = Vector2(132, -21.000015)
+scale = Vector2(1.6554058, 1.6554056)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(0, 82.86101, 38.83249, 37.138992)
+
+[node name="TableAndChair9" type="Sprite2D" parent="extras" unique_id=521442196]
+position = Vector2(-296, -21.000015)
+scale = Vector2(1.6554058, 1.6554056)
+texture = ExtResource("9_htki4")
+region_enabled = true
+region_rect = Rect2(0, 82.86101, 38.83249, 37.138992)
+
+[node name="MurderArea" type="Sprite2D" parent="extras" unique_id=479763292]
+position = Vector2(-184.1014, -30.063227)
+rotation = -0.29670596
+scale = Vector2(2.223133, 2.6254735)
+texture = ExtResource("10_2c5f6")
+
+[node name="boundaryies" type="Node" parent="." unique_id=493969453]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="boundaryies" unique_id=330581193]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundaryies/StaticBody2D" unique_id=216065004]
+position = Vector2(-175.5, -473)
+shape = SubResource("RectangleShape2D_mel2l")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="boundaryies" unique_id=1979372181]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundaryies/StaticBody2D2" unique_id=1671322551]
+position = Vector2(-416.5, -367.25)
+shape = SubResource("RectangleShape2D_3cfvr")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="boundaryies" unique_id=1683525156]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundaryies/StaticBody2D3" unique_id=1599188520]
+position = Vector2(-309, -232.625)
+shape = SubResource("RectangleShape2D_lxoxb")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="boundaryies" unique_id=1049244032]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundaryies/StaticBody2D4" unique_id=1681177178]
+position = Vector2(-191, -230)
+shape = SubResource("RectangleShape2D_udj8g")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="boundaryies" unique_id=999675994]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundaryies/StaticBody2D5" unique_id=1371930688]
+position = Vector2(274, -281)
+shape = SubResource("RectangleShape2D_ijeb4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="boundaryies/StaticBody2D5" unique_id=720894852]
+position = Vector2(-435, -279)
+shape = SubResource("RectangleShape2D_ijeb4")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="boundaryies" unique_id=1745036893]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundaryies/StaticBody2D6" unique_id=1767229656]
+position = Vector2(-74.5, 76.5)
+shape = SubResource("RectangleShape2D_w2f55")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="boundaryies" unique_id=1198666273]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundaryies/StaticBody2D7" unique_id=504982051]
+position = Vector2(152, -495)
+shape = SubResource("RectangleShape2D_qhude")
+
+[node name="hints" type="Node" parent="." unique_id=1810261935]
+
+[node name="hint one" type="Area2D" parent="hints" unique_id=1660496118]
+
+[node name="Sprite2D" type="Sprite2D" parent="hints/hint one" unique_id=957000829]
+z_index = -1
+position = Vector2(24, -464)
+texture = ExtResource("11_2c5f6")
+region_enabled = true
+region_rect = Rect2(0, 52.6727, 59.340668, 27.327301)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hints/hint one" unique_id=1929558542]
+position = Vector2(16, -461)
+shape = SubResource("RectangleShape2D_73gsv")
+
+[node name="hint two" type="Area2D" parent="hints" unique_id=2057592441]
+
+[node name="Sprite2D" type="Sprite2D" parent="hints/hint two" unique_id=156078400]
+z_index = 1
+position = Vector2(-294, -70)
+scale = Vector2(0.44594595, 0.44594595)
+texture = ExtResource("11_2c5f6")
+region_enabled = true
+region_rect = Rect2(42.33278, 0, 37.66722, 46.149246)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hints/hint two" unique_id=343820832]
+z_index = 1
+position = Vector2(-294, -67.125)
+shape = SubResource("RectangleShape2D_07ajx")
+
+[node name="hint three" type="Area2D" parent="hints" unique_id=1741006055]
+
+[node name="Sprite2D" type="Sprite2D" parent="hints/hint three" unique_id=1309434453]
+z_index = -2
+position = Vector2(-210, -227)
+texture = ExtResource("11_2c5f6")
+region_enabled = true
+region_rect = Rect2(0, 0, 38.939987, 44.028755)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hints/hint three" unique_id=2126655666]
+position = Vector2(-212, -224)
+shape = SubResource("RectangleShape2D_cgto8")
+
+[node name="BgMusic" type="AudioStreamPlayer2D" parent="." unique_id=429123933]
+stream = ExtResource("13_lbvaw")
+volume_db = -10.0
+
+[node name="DialogueClick" type="AudioStreamPlayer2D" parent="." unique_id=281878302]
+stream = ExtResource("14_0nh24")
+volume_db = -5.0

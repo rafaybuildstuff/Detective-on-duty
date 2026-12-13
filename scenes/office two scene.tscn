@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dliufxc4v4gc8"]
 
 [ext_resource type="Texture2D" uid="uid://bevljyi6hds4g" path="res://assets/table.png" id="1_kabpt"]
+[ext_resource type="Script" uid="uid://b52lyvc1fmlw1" path="res://scenes/office_two_scene.gd" id="1_rjgu5"]
 [ext_resource type="Texture2D" uid="uid://dhuikoqtltufu" path="res://assets/plants.png" id="2_rjgu5"]
 [ext_resource type="Texture2D" uid="uid://cea37dsduvh88" path="res://assets/office decore (1).png" id="3_pj0no"]
 [ext_resource type="Texture2D" uid="uid://drdnsan62d808" path="res://assets/lamp.png" id="4_61l0f"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ckdfu02l5nyhl" path="res://assets/office walls.png" id="8_w7lgx"]
 [ext_resource type="Script" uid="uid://cyol0o6rqt30s" path="res://scenes/dialogue_box.gd" id="9_w4ghw"]
 [ext_resource type="AudioStream" uid="uid://csy0qaty0r0ho" path="res://music/clint voice.mp3" id="10_247l6"]
+[ext_resource type="PackedScene" uid="uid://dnilncns1igbt" path="res://scenes/Mr. Vance.tscn" id="10_kabpt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pw63i"]
 texture = ExtResource("8_w7lgx")
@@ -20,7 +22,8 @@ texture_region_size = Vector2i(40, 40)
 tile_size = Vector2i(40, 40)
 sources/0 = SubResource("TileSetAtlasSource_pw63i")
 
-[node name="main scene" type="Node2D" unique_id=305191187]
+[node name="office two scene" type="Node2D" unique_id=305191187]
+script = ExtResource("1_rjgu5")
 
 [node name="Table" type="Sprite2D" parent="." unique_id=1412521913]
 position = Vector2(196, 63.000004)
@@ -122,3 +125,6 @@ text = "[ Enter ]"
 [node name="AlexVoice" type="AudioStreamPlayer2D" parent="CanvasLayer/DialogueBox" unique_id=1065175865]
 stream = ExtResource("10_247l6")
 volume_db = 2.0
+
+[node name="Mr_ Vance" parent="." unique_id=685100694 instance=ExtResource("10_kabpt")]
+position = Vector2(512, -12)
