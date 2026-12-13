@@ -74,6 +74,7 @@ size = Vector2(16, 30)
 
 [node name="kitchen scene" type="Node2D" unique_id=602446766]
 script = ExtResource("1_32rdt")
+next_scene_path = "uid://b3j7gu71l0jgo"
 
 [node name="player" parent="." unique_id=856332339 instance=ExtResource("3_g8qy7")]
 position = Vector2(3, -32)
