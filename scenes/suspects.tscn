@@ -53,6 +53,7 @@ height = 166.0
 
 [node name="suspect_room" type="Node2D" unique_id=2063226127]
 script = ExtResource("1_3ydye")
+office_two_scene_path = "uid://dliufxc4v4gc8"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=550557006]
 position = Vector2(56, -157)
