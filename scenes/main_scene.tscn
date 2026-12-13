@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dftsgdppnd4ao"]
 
+[ext_resource type="Script" uid="uid://dhk82ry4tcil" path="res://scenes/main_scene.gd" id="1_e1cbu"]
 [ext_resource type="Texture2D" uid="uid://bevljyi6hds4g" path="res://assets/table.png" id="1_pw63i"]
 [ext_resource type="Texture2D" uid="uid://ckdfu02l5nyhl" path="res://assets/office walls.png" id="1_w2twt"]
 [ext_resource type="Texture2D" uid="uid://dhuikoqtltufu" path="res://assets/plants.png" id="2_7ykc4"]
@@ -22,6 +23,7 @@ tile_size = Vector2i(40, 40)
 sources/0 = SubResource("TileSetAtlasSource_pw63i")
 
 [node name="main scene" type="Node2D" unique_id=305191187]
+script = ExtResource("1_e1cbu")
 
 [node name="Table" type="Sprite2D" parent="." unique_id=1412521913]
 position = Vector2(196, 63.000004)
@@ -83,7 +85,6 @@ texture = ExtResource("6_c16ls")
 [node name="alex" parent="extrass" unique_id=685100694 instance=ExtResource("8_18nlu")]
 position = Vector2(512, -4)
 table_path = NodePath("../../Table")
-dialogue_box_path = NodePath("../../CanvasLayer/DialogueBox")
 
 [node name="walls" type="TileMap" parent="extrass" unique_id=1491486359]
 z_index = -4

@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Detective on duty"
+run/main_scene="uid://dftsgdppnd4ao"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -23,7 +23,7 @@ in this second suspect scene we have marco clara and toby standing in front of u
 
 CONTROLS :
 
-Move / Walk: WASD / Arrow Keys
+Move / Walk: Arrow Keys
 Collect / Inspect Clues: Left-Click Mouse / E
 Question Suspects: Left-Click Mouse
 Highlight Suspect: Mouse Hover
